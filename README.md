@@ -176,6 +176,73 @@ Quem escreve precisa de um token. Antes do primeiro uso, crie a tabela e o dono:
 
 Login e escrita com o token:
 
-    curl -i -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d '{"email":"dono@porfolio.dev","senha":"portfolio2026"}'
-    curl -i -X POST http://localhost:3000/api/projetos -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d {"nome":"Projeto com tranca","ano":2026}'
-    curl -i -X PUT http://localhost:3000/api/projetos/8 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"nome":"Projeto com tranca (editado)","ano":2026}'
+    curl -i -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d '{"email":"dono@portfolio.dev","senha":"portfolio2026"}'
+
+    X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 188
+ETag: W/"bc-efokC8wazCfO5fioXKAjBlHpvb4"
+Date: Sun, 22 Nov 2026 04:33:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJkb25vQHBvcnRmb2xpby5kZXYiLCJpYXQiOjE3OTUzMjIwMzgsImV4cCI6MTc5NTMyOTIzOH0.XZgJ_NDMDw8xCAcTWltpssJEHGOk69_-B5CSDYjpuZg"}
+
+    
+    curl -i -X POST http://localhost:3000/api/projetos -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"nome":"Projeto com tranca","ano":2026}'
+
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 9
+ETag: W/"9-z5BBEw19Jmlsn79BZqK2EvTqnQ8"
+Date: Sun, 22 Nov 2026 04:31:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"id":27}@SpencerCenko ➜ /workspaces/portfolio-angular (main) $ 
+
+    
+    curl -i -X PUT http://localhost:3000/api/projetos/2 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"nome":"Projeto com tranca (editado)","ano":2026}'
+
+@SpencerCenko ➜ /workspaces/portfolio-angular/api-node (main) $ curl -i -X PUT http://localhost:3000/api/projetos/2 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"nome":"Projeto com tranca (editado)","ano":2026}'om tranca (editado)","ano":2026}'
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 33
+ETag: W/"21-hGI5fkL1evS6riSP9aCFN0DB6Qw"
+Date: Mon, 16 Nov 2026 20:33:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"mensagem":"Projeto atualizado"}@SpencerCenko ➜ /workspaces/portfolio-angular/api-node (main) $ 
+    ## Aula 25: o Portfolio em React
+
+O front novo nasce `portfolio-react/` (Vite + React), ao lado do Angular. Para rodar:
+
+    cd portfolio-react
+    npm install
+    npm run dev
+
+A tela abre na porta 5173. Por enquanto os projetos sao fixos no `src/App.jsx`: a Aula 27 os traz da API.
+
+### Aula 26: estado, lista e formulario
+
+Os projetos sairam do `App.jsx` e moram em `src/projetos.js`. A tela os desenha com `map`.
+
+O formulario de contato (`src/Contato.jsx`) guarda o que a pessoa digita no estado, com `useState`.
+Ele ainda nao envia nada: avisa e limpa os campos. O envio de verdade chega com a API.
+
+### Aula 27: os projetos vem da API
+
+O front busca os projetos e o catalogo na API em Node, com `fetch` dentro de um `useEffect`.
+O endereco da API fica em `src/api.js`. O arquivo `src/projetos.js` saiu: os dados moram no banco.
+
+Para a tela mostrar os dados, a API precisa estar de pe, com a porta 3000 em Public:
+
+    sudo service mariadb start
+    cd api-node
+    node server.js
