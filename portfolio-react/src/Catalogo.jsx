@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import API from './api.js';
-import Cabecalho from './Cabecalho.jsx';
 import CardProjeto from './CardProjeto.jsx';
-import Rodape from './Rodape.jsx';
-import Contato from './Contato.jsx';
+
 
 
 function App() {
@@ -30,7 +28,6 @@ function App() {
   }, []);
   return(
     <>
-    <Cabecalho />
 
       <main>
         <h2>Tecnologias</h2>
@@ -49,9 +46,9 @@ function App() {
           
           
         </div>
-        <Contato />
+        
     </main>
-    <Rodape />
+    
     </>
   );
 }

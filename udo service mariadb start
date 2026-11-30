@@ -1,0 +1,21 @@
+[33m5948f03[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Aula 27: projetos e catalogo vindos da API com useEffect e fetch + correção ReadMe aula 24
+[33m418351a[m Aula 25: B
+[33m163430f[m Aula 25: Portfolio em React com Vite, componentes Cabecalho, CardProjeto e Rodape
+[33m1eca75e[m delete tecnologias
+[33maff6df8[m delete com autenticacao
+[33m8584990[m feat: delete
+[33m4aa879f[m Aula 24: API em Node com login, token JWT e middleware autenticar nas rotas de escrita
+[33m33d493e[m Aula 23: API em Node cria, altera e apaga projetos com POST, PUT e DELETE
+[33m100e77e[m Aula 22: API em Node le projetos e catalogo do MariaDB com mysql2
+[33m4a0d4e2[m Aula 21: API do Portfolio em Node, GET /api/projetos com cors
+[33m050e1b7[m Aula 19: area de gestao com CRUD completo (POST, PUT, DELETE)
+[33mb1ffe2f[m feat: aula 18 - B
+[33m6a6e157[m upd: portas abertas
+[33m9320d02[m código parcialmente funcionando, necessitarei de ajuda do berssa
+[33m6f5b909[m Aula 17: nível B
+[33m2c0d6fc[m Aula17: API de projetos e catalogo (MariaDB + JSON)
+[33m7b6d2eb[m Aula 16: C, B + A(projeto e contato feitos)
+[33mf1edb4e[m CSS ainda estranho
+[33m40a4f9e[m B e CSS do nível A(com erro estranho que não sei o porquê de estar ocorrendo)
+[33m9c3bfaf[m Aula15: Configura ambiente Angular com Material e primeira tela do Portfolio
+[33mdfb7b43[m Create teste
