@@ -1,6 +1,7 @@
 import {useState } from 'react';
 import API from './api.js';
 import NovoProjeto from './NovoProjeto.jsx';
+/*import Pg from './projetosg.jsx';*/
 function Gestao() {
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
@@ -51,6 +52,7 @@ if (!token) {
             {erro && <p className="erro">{erro}</p>}
         </section>
     );
+    
 }
 
 return (
@@ -59,7 +61,11 @@ return (
         <p>Você entrou. O token está guardado.</p>
         <NovoProjeto token={token} />
         <button onClick={sair}>Sair</button>
+        
+        
     </section>
+    
 );
 }
+
 export default Gestao;
