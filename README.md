@@ -219,7 +219,26 @@ Connection: keep-alive
 Keep-Alive: timeout=5
 
 {"mensagem":"Projeto atualizado"}@SpencerCenko ➜ /workspaces/portfolio-angular/api-node (main) $ 
-    ## Aula 25: o Portfolio em React
+
+### Como executar:
+
+Abra três terminais, um para cada programa.
+
+1 - Banco de dados
+sudo service mariadb start
+
+2 - Api Node
+cd api-node
+npm install
+node server.js
+
+3 - FrontEnd React
+cd portfolio-react
+npm install
+npm run dev
+
+O frontend abre na porta 5173 e a API na porta 3000.
+### Aula 25: o Portfolio em React
 
 O front novo nasce `portfolio-react/` (Vite + React), ao lado do Angular. Para rodar:
 
@@ -256,6 +275,8 @@ Para entrar, o usuario precisa existir no banco (Aula 24):
 
     cd api-node
     node criar-usuario.js email senha
+
+Como executar os projetos
 
 ### Aula 29: o Portfolio publicado
 ​

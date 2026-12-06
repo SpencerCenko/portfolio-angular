@@ -1,7 +1,7 @@
 import {useState } from 'react';
 import API from './api.js';
 import NovoProjeto from './NovoProjeto.jsx';
-/*import Pg from './projetosg.jsx';*/
+import Pg from './projetosg.jsx';
 function Gestao() {
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
@@ -62,7 +62,7 @@ return (
         <NovoProjeto token={token} />
         <button onClick={sair}>Sair</button>
         
-        
+        <Pg token={token} />
     </section>
     
 );

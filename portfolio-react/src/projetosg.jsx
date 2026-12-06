@@ -1,15 +1,41 @@
-/*
+
 import { useEffect, useState } from 'react';
 import API from './api.js';
 import CardProjeto from './CardProjeto.jsx';
 import Contato from './Contato.jsx';
 import Catalogo from './Catalogo.jsx'
 
-function Pg() {
+
+
+
+function Pg( { token }) {
   const [projetos, setProjetos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(''); 
 
+async function excluir(id) {
+  try {
+    const resposta = await fetch(API + '/api/projetos/' + id, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+
+    const texto = await resposta.text();
+    const dados = texto ? JSON.parse(texto) : {};
+
+    if (!resposta.ok) {
+      throw new Error(dados.erro || 'Erro ao excluir projeto');
+    }
+
+    setProjetos(prev => prev.filter(p => p.id !== id));
+    setErro('');
+
+  } catch (falha) {
+    setErro('Não deu para excluir: ' + falha.message);
+  }
+}
   async function buscarProjetos() {
     try {
     const resposta = await fetch(API + '/api/projetos');
@@ -62,4 +88,3 @@ function Pg() {
 }
 
 export default Pg;
-*/
