@@ -13,6 +13,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/gestao" element={<Gestao />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
     </main>
     
