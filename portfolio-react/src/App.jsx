@@ -3,6 +3,7 @@ import Gestao from './Gestao.jsx';
 import Inicio from './Inicio.jsx';
 import Cabecalho from './Cabecalho.jsx';
 import Rodape from './Rodape.jsx';
+import NotFound from './NotFound.jsx'
 
 function App() {
   return(
